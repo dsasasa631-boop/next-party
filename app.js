@@ -41,8 +41,8 @@
     state.choices=selected?[...state.choices,button.dataset.choice]:state.choices.filter(choice=>choice!==button.dataset.choice);
     $('#choices-label').textContent=state.choices.length?`Твой идеальный вечер: ${state.choices.length} из 4. Отличный выбор.`:'Можно выбрать всё. Мы проверяли.';
   }));
-  const audio = new Audio('music.mp3');audio.loop=true;audio.preload='none';audio.volume=.38;
-  function updateMusic(){const playing=!audio.paused;$('#music-toggle').setAttribute('aria-pressed',String(playing));$('#music-toggle').setAttribute('aria-label',playing?'Приостановить музыку':'Включить музыку');$('#record').classList.toggle('playing',playing);$('#sound-label').textContent=playing?'ЗВУК ВКЛ.':'ЗВУК ВЫКЛ.';$('#record-badge').innerHTML=icon(playing?'pause':'play');$('#music-label').textContent=playing?'СЕЙЧАС ИГРАЕТ · НОВОГОДНИЙ МИКС':'ТВОЙ НОВОГОДНИЙ САУНДТРЕК';}
+  const audio = new Audio('music.mp3?v=christmas-2026');audio.loop=true;audio.preload='none';audio.volume=.38;
+  function updateMusic(){const playing=!audio.paused;$('#music-toggle').setAttribute('aria-pressed',String(playing));$('#music-toggle').setAttribute('aria-label',playing?'Приостановить музыку':'Включить музыку');$('#record').classList.toggle('playing',playing);$('#sound-label').textContent=playing?'ЗВУК ВКЛ.':'ЗВУК ВЫКЛ.';$('#record-badge').innerHTML=icon(playing?'pause':'play');$('#music-label').textContent=playing?'ИГРАЕТ · CARAMELLDANCING':'CARAMELLDANCING · CHRISTMAS VERSION';}
   async function playMusic(){try{await audio.play();updateMusic();}catch{updateMusic();}}
   async function toggleMusic(){if(audio.paused){await playMusic();if(audio.paused)toast('Нажми ещё раз, чтобы включить музыку.');}else{audio.pause();updateMusic();}}
   audio.addEventListener('pause',updateMusic);audio.addEventListener('play',updateMusic);audio.addEventListener('error',()=>{updateMusic();toast('Музыка пока недоступна. Приглашение работает дальше.');});
