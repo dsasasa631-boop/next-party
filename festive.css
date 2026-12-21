@@ -1,11 +1,11 @@
 /* New Year invitation. Vector graphics and local fonts work consistently on iPhone. */
-:root{--paper:#fff5dc;--ink:#174d3a;--red:#cb3142;--wine:#a72737;--pine:#167750;--yellow:#ffce52;--cream:#fffbee;--line:#ddcfaa;--muted:#586d54;--serif:Nunito,"Arial Rounded MT Bold",Arial,sans-serif;--sans:"Golos Text",Arial,sans-serif}
+:root{--paper:#ffe6d9;--ink:#174d3a;--red:#cb3142;--wine:#a72737;--pine:#167750;--yellow:#ffce52;--cream:#fffbee;--line:#ddcfaa;--muted:#586d54;--serif:Nunito,"Arial Rounded MT Bold",Arial,sans-serif;--sans:"Golos Text",Arial,sans-serif}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{min-height:100vh;min-height:100svh;padding-top:env(safe-area-inset-top);font-size:15px;background:var(--paper)}
-body:has(#s-globe.active){--paper:#e7f2fa}
-body:has(#s-welcome.active){--paper:#eaf4df}
-body:has(#s-rsvp.active){--paper:#ffece6}
-body:has(#s-done.active){--paper:#fff0c0}
+body:has(#s-globe.active){--paper:#e5eafa}
+body:has(#s-welcome.active){--paper:#dcf1de}
+body:has(#s-rsvp.active){--paper:#f0e3ff}
+body:has(#s-done.active){--paper:#ffedb4}
 button,input,a{-webkit-tap-highlight-color:transparent}
 button,input{-webkit-appearance:none;appearance:none}
 button{font-family:var(--sans)}
@@ -151,3 +151,10 @@ input:focus-visible{box-shadow:0 2px 0 var(--red)}
  .activity-body{padding-right:25px}.activity-body>strong{font-size:13px}.activity-body>small{font-size:8px}
  .activity-body>i{width:22px;height:22px}.art-tag{font-size:7px}.santa>span{font-size:7px}
 }
+/* Supplied party photos and a playful, quiet background pattern. */
+body{background-image:url("assets/party-background.svg?v=party-4");background-size:560px 560px;background-position:center top}
+.rsvp-party-art{position:relative;width:207px;margin:3px auto 31px;padding:9px;background:#fffbee;border:1px solid #e6d7ae;border-radius:11px;box-shadow:4px 7px 0 #e6b9a943;transform:rotate(-4deg)}
+.rsvp-party-art>img{width:100%;height:auto;display:block;border-radius:5px;aspect-ratio:232/300;object-fit:cover}
+.rsvp-party-art>figcaption{position:absolute;right:-17px;bottom:8px;background:var(--pine);color:var(--cream);border:2px solid #fff6dc;font:700 10px/1.4 var(--sans);letter-spacing:.04em;padding:6px 10px;border-radius:7px;transform:rotate(8deg)}
+@media(max-width:760px){body{background-size:440px 440px}.rsvp-party-art{width:198px;margin-bottom:29px}}
+@media(max-width:360px){body{background-size:390px 390px}.rsvp-party-art{width:181px}}
