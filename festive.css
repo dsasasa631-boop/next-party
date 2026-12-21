@@ -158,3 +158,10 @@ body{background-image:url("assets/party-background.svg?v=party-4");background-si
 .rsvp-party-art>figcaption{position:absolute;right:-17px;bottom:8px;background:var(--pine);color:var(--cream);border:2px solid #fff6dc;font:700 10px/1.4 var(--sans);letter-spacing:.04em;padding:6px 10px;border-radius:7px;transform:rotate(8deg)}
 @media(max-width:760px){body{background-size:440px 440px}.rsvp-party-art{width:198px;margin-bottom:29px}}
 @media(max-width:360px){body{background-size:390px 390px}.rsvp-party-art{width:181px}}
+
+/* A larger welcome action and the supplied Santa photograph. */
+.welcome-cta{min-height:112px;padding:24px;font-family:var(--serif);font-size:32px;font-weight:900;line-height:1.1;letter-spacing:-.025em;text-align:left;gap:16px}
+.welcome-cta .icon{width:30px;height:30px}
+.santa-photo{background:#182e47}
+.santa-photo>img{position:absolute;left:0;top:-16%;width:100%;height:116%;object-position:50% 50%;filter:saturate(1)}
+@media(max-width:360px){.welcome-cta{font-size:28px;min-height:104px;padding:20px}.welcome-cta .icon{width:27px;height:27px}}
