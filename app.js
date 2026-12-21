@@ -2,6 +2,7 @@
 (() => {
   const config = window.INVITE_CONFIG || {};
   const $ = (selector) => document.querySelector(selector);
+  const icon = name => window.InviteIcons.svg(name);
   const screens = [...document.querySelectorAll('.screen')];
   const chapters = ['ПЕРСОНАЛЬНОЕ ПРИГЛАШЕНИЕ','НЕМНОГО МАГИИ','ТВОЙ САУНДТРЕК','СОХРАНИ ДАТУ','ПРОГРАММА ВЕЧЕРА','УВИДИМСЯ?','ДО ВСТРЕЧИ'];
   const state = {first:'',last:'',choices:[],rsvp:'',requestId:'',sent:false};
@@ -21,7 +22,7 @@
       const current=screens[active];current.hidden=false;current.classList.add('active');
       $('#chapter-label').textContent=chapters[active];$('#step-number').textContent=`${String(active+1).padStart(2,'0')} / 07`;$('#back').hidden=active===0;
       document.querySelectorAll('.step-dot').forEach((dot,i)=>{dot.classList.toggle('current',i===active);dot.classList.toggle('complete',i<active);if(i===active)dot.setAttribute('aria-current','step');else dot.removeAttribute('aria-current');});
-      window.scrollTo({top:0,behavior:'instant'});const title=current.querySelector('h1');title.setAttribute('tabindex','-1');title.focus({preventScroll:true});
+      window.scrollTo(0,0);const title=current.querySelector('h1');title.setAttribute('tabindex','-1');title.focus({preventScroll:true});
       if(id==='s-globe')startSnow();transitioning=false;
     },reduced.matches?0:180);
   }
@@ -36,12 +37,12 @@
   [$('#first'),$('#last')].forEach(input=>input.addEventListener('input',()=>{input.setCustomValidity('');state.first=$('#first').value;state.last=$('#last').value;state.rsvp='';state.requestId='';state.sent=false;persist();}));
   document.querySelectorAll('.next').forEach(button=>button.addEventListener('click',()=>go(button.dataset.next)));
   document.querySelectorAll('.activity').forEach(button=>button.addEventListener('click',()=>{
-    const selected=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(selected));button.querySelector('.activity-body>i').textContent=selected?'✓':'+';
+    const selected=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(selected));button.querySelector('.activity-body>i').innerHTML=icon(selected?'check':'plus');
     state.choices=selected?[...state.choices,button.dataset.choice]:state.choices.filter(choice=>choice!==button.dataset.choice);
     $('#choices-label').textContent=state.choices.length?`Твой идеальный вечер: ${state.choices.length} из 4. Отличный выбор.`:'Можно выбрать всё. Мы проверяли.';
   }));
   const audio = new Audio('music.mp3');audio.loop=true;audio.preload='none';audio.volume=.38;
-  function updateMusic(){const playing=!audio.paused;$('#music-toggle').setAttribute('aria-pressed',String(playing));$('#music-toggle').setAttribute('aria-label',playing?'Приостановить музыку':'Включить музыку');$('#record').classList.toggle('playing',playing);$('#sound-label').textContent=playing?'ЗВУК ВКЛ.':'ЗВУК ВЫКЛ.';$('#record-badge').textContent=playing?'Ⅱ':'▶';$('#music-label').textContent=playing?'СЕЙЧАС ИГРАЕТ · НОВОГОДНИЙ МИКС':'ТВОЙ НОВОГОДНИЙ САУНДТРЕК';}
+  function updateMusic(){const playing=!audio.paused;$('#music-toggle').setAttribute('aria-pressed',String(playing));$('#music-toggle').setAttribute('aria-label',playing?'Приостановить музыку':'Включить музыку');$('#record').classList.toggle('playing',playing);$('#sound-label').textContent=playing?'ЗВУК ВКЛ.':'ЗВУК ВЫКЛ.';$('#record-badge').innerHTML=icon(playing?'pause':'play');$('#music-label').textContent=playing?'СЕЙЧАС ИГРАЕТ · НОВОГОДНИЙ МИКС':'ТВОЙ НОВОГОДНИЙ САУНДТРЕК';}
   async function playMusic(){try{await audio.play();updateMusic();}catch{updateMusic();}}
   async function toggleMusic(){if(audio.paused){await playMusic();if(audio.paused)toast('Нажми ещё раз, чтобы включить музыку.');}else{audio.pause();updateMusic();}}
   audio.addEventListener('pause',updateMusic);audio.addEventListener('play',updateMusic);audio.addEventListener('error',()=>{updateMusic();toast('Музыка пока недоступна. Приглашение работает дальше.');});
@@ -132,7 +133,7 @@
     if(state.rsvp!==button.dataset.rsvp||!state.requestId){state.requestId=randomId();state.sent=false;}state.rsvp=button.dataset.rsvp;persist();
     const yes=state.rsvp==='Буду';$('#ticket-name').textContent=`${state.first} ${state.last}`;$('#done-eyebrow').textContent=yes?'ДО ВСТРЕЧИ НА ТАНЦПОЛЕ':'СПАСИБО, ЧТО ПРЕДУПРЕДИЛИ';
     $('#done-title').innerHTML=yes?'УРА<span>!</span>':'Эх<span>…</span>';
-    $('#done-headline').innerHTML=yes?'После такого корпоратива<br>нужно еще месяц отходить! <span>🥂🎉</span>':'Будем скучать.<br>Но всё понимаем. <span>♡</span>';
+    $('#done-headline').innerHTML=yes?'После такого корпоратива<br>нужно еще месяц отходить! <span class="celebration-icons">'+icon('cheers')+icon('confetti')+'</span>':'Будем скучать.<br>Но всё понимаем. <span class="celebration-icons">'+icon('heart')+'</span>';
     $('#done-copy').innerHTML=yes?'Рады, что вы можете не только работать,<br>но и отдыхать! Ждем вас 28 декабря 2026г.<br>в 19:00. Будет продуктивно)':'Очень жаль, что в этот раз не получится.<br>Если планы изменятся — возвращайся.<br>Своим мы всегда рады.';
     $('#calendar').hidden=!yes;$('.final-ticket').hidden=!yes;go('s-done');saveResponse();if(yes)setTimeout(celebrate,250);
   }));
@@ -143,7 +144,7 @@
     const blob=new Blob([content],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='NEXT-28-12-2026.ics';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
   });
   let confettiFrame;
-  function celebrate(){if(reduced.matches)return;const canvas=$('#confetti'),c=canvas.getContext('2d');if(!c)return;cancelAnimationFrame(confettiFrame);const dpr=Math.min(devicePixelRatio||1,2);const width=innerWidth,height=innerHeight;canvas.width=width*dpr;canvas.height=height*dpr;c.setTransform(dpr,0,0,dpr,0,0);const particles=Array.from({length:90},()=>({x:width/2,y:height*.35,vx:(Math.random()-.5)*13,vy:-3-Math.random()*9,angle:Math.random()*6,speed:(Math.random()-.5)*.2,size:3+Math.random()*5,color:['#982d3c','#c7a566','#69816f','#d6bd99'][Math.floor(Math.random()*4)]}));const start=performance.now();let previous=start;
+  function celebrate(){if(reduced.matches)return;const canvas=$('#confetti'),c=canvas.getContext('2d');if(!c)return;cancelAnimationFrame(confettiFrame);const dpr=Math.min(devicePixelRatio||1,2);const width=innerWidth,height=innerHeight;canvas.width=width*dpr;canvas.height=height*dpr;c.setTransform(dpr,0,0,dpr,0,0);const particles=Array.from({length:90},()=>({x:width/2,y:height*.35,vx:(Math.random()-.5)*13,vy:-3-Math.random()*9,angle:Math.random()*6,speed:(Math.random()-.5)*.2,size:3+Math.random()*5,color:['#d33342','#ffc94f','#167750','#6db5d3'][Math.floor(Math.random()*4)]}));const start=performance.now();let previous=start;
     function frame(now){const dt=Math.min((now-previous)/16.67,2);previous=now;c.clearRect(0,0,width,height);for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.15*dt;p.vx*=.995;p.angle+=p.speed*dt;c.save();c.globalAlpha=Math.max(0,1-(now-start)/3200);c.translate(p.x,p.y);c.rotate(p.angle);c.fillStyle=p.color;c.fillRect(-p.size/2,-p.size/2,p.size,p.size*.5);c.restore();}if(now-start<3200)confettiFrame=requestAnimationFrame(frame);else c.clearRect(0,0,width,height);}
     confettiFrame=requestAnimationFrame(frame);
   }

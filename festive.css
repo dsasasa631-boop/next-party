@@ -1,0 +1,153 @@
+/* New Year invitation. Vector graphics and local fonts work consistently on iPhone. */
+:root{--paper:#fff5dc;--ink:#174d3a;--red:#cb3142;--wine:#a72737;--pine:#167750;--yellow:#ffce52;--cream:#fffbee;--line:#ddcfaa;--muted:#586d54;--serif:Nunito,"Arial Rounded MT Bold",Arial,sans-serif;--sans:"Golos Text",Arial,sans-serif}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;padding-top:env(safe-area-inset-top);font-size:15px;background:var(--paper)}
+body:has(#s-globe.active){--paper:#e7f2fa}
+body:has(#s-welcome.active){--paper:#eaf4df}
+body:has(#s-rsvp.active){--paper:#ffece6}
+body:has(#s-done.active){--paper:#fff0c0}
+button,input,a{-webkit-tap-highlight-color:transparent}
+button,input{-webkit-appearance:none;appearance:none}
+button{font-family:var(--sans)}
+.texture{opacity:.022}
+.holiday-trim{height:86px;width:100%;pointer-events:none;background:url("assets/holiday-garland.svg?v=party-3") center top/520px 90px repeat-x;overflow:hidden}
+.topbar{height:78px;gap:22px}
+.brand{width:100px}
+.topbar .edition{padding:7px 10px;font-size:10px;line-height:1.35;letter-spacing:.01em;background:#ffdf80;border-radius:9px;color:var(--ink)}
+.edition b{font-weight:650}
+.music-toggle{font-size:10px;min-height:44px;gap:9px;letter-spacing:.01em}
+.bars{height:19px}
+.desktop-note{padding-top:62px}
+.desktop-note>p{font-family:var(--serif);font-weight:900;letter-spacing:-.04em;line-height:1.02}
+.desktop-note em{font-family:inherit;font-weight:850;letter-spacing:-.04em;line-height:1.1}
+.note-label,.note-bottom{font-size:11px;letter-spacing:.025em}
+.note-bottom{line-height:1.6;margin-top:30px}
+.note-star .icon{width:42px;height:42px}
+.layout,.app,.screen{min-width:0}
+.app{padding-top:23px}
+.chapter{height:auto;min-height:32px;gap:10px;margin-bottom:24px;font-size:10px;line-height:1.35;letter-spacing:.02em;font-weight:550}
+.chapter>span:last-child{font-size:10px;white-space:nowrap;padding:6px 9px;border-radius:12px;background:var(--yellow);color:var(--ink)}
+.chapter button{display:grid;place-items:center;min-width:38px;min-height:38px;padding:0}
+.icon{display:inline-block;width:24px;height:24px;vertical-align:middle;flex-shrink:0;overflow:visible;pointer-events:none}
+.chapter .icon{width:22px;height:22px}
+h1{font-family:var(--serif);font-size:46px;line-height:1.1;font-weight:900;letter-spacing:-.04em}
+h1 em{font-family:inherit;font-weight:850;font-size:1.04em;line-height:1.16;letter-spacing:-.04em}
+.eyebrow{font-size:10px;font-weight:650;line-height:1.5;letter-spacing:.06em;color:var(--pine);margin-bottom:15px}
+.lead{font-size:15px;line-height:1.65;color:#4f654e;margin:20px 0 27px}
+.invitation-mark{width:124px;height:124px;margin:0 auto 17px;transform:rotate(-3deg)}
+.invitation-mark:before{display:none}
+.invitation-mark>img{width:100%;height:100%}
+.primary,.secondary{font-size:15px;line-height:1.35;font-weight:600;min-height:60px;padding:16px 18px;border-radius:16px}
+.primary{background:var(--red);color:var(--cream);border:2px solid #ae2536;border-bottom-width:5px}
+.primary:hover{background:#b82739}
+.secondary{background:var(--yellow);color:var(--ink);border:2px solid #dbac37;border-bottom-width:5px}
+.secondary:hover{background:#ffdc75}
+.primary>span,.secondary>span{display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.primary .icon,.secondary .icon{width:23px;height:23px}
+.name-fields{gap:20px;margin-bottom:26px}
+.name-fields label{font-size:11px;line-height:1.5;letter-spacing:.05em;font-weight:600;color:#4f654e}
+input{font-size:16px;line-height:1.5;padding:12px 0;border-bottom:2px solid #c6cba6;background:transparent;box-shadow:none}
+input::placeholder{font-size:15px;color:#68775e;opacity:1}
+input:focus-visible{box-shadow:0 2px 0 var(--red)}
+.footnote{font-size:9px;line-height:1.6;letter-spacing:.01em;margin-top:20px}
+.footnote i{display:inline-flex;align-items:center;margin-inline:6px}
+.footnote .icon{width:15px;height:15px}
+.text-button{font-size:13px;line-height:1.5;padding:13px 7px;text-underline-offset:4px}
+.text-button .icon{width:17px;height:17px;margin-left:5px}
+.step-nav{margin:28px auto 22px}
+.step-dot{height:3px;border-radius:3px}
+.app-footer{font-size:9px;line-height:1.6;letter-spacing:.02em;padding:17px 0 calc(26px + env(safe-area-inset-bottom))}
+.app-footer>span:last-child{font-family:var(--serif);font-size:24px;font-weight:900;line-height:1;letter-spacing:-.06em}
+.globe-base{background:#196e50;color:var(--cream);box-shadow:0 7px 0 #195e4820,inset 0 2px 0 #edbf60}
+.globe-base>small{font-size:6px;letter-spacing:.1em}
+.globe-star .icon{width:31px;height:31px}
+.globe-star.two .icon{width:23px;height:23px}
+.shake-hint{font-size:14px;line-height:1.6;margin:12px 0 24px}
+.magic-progress>div:first-child{font-size:10px;line-height:1.5;letter-spacing:.025em}
+.meter{height:6px;border-radius:6px;background:#c9ddd7}
+.meter i{border-radius:6px;background:var(--red)}
+.record-badge{width:38px;height:38px;background:var(--red);border-color:var(--paper)}
+.record-badge .icon{width:13px;height:13px}
+.now-playing{font-size:10px;line-height:1.5;letter-spacing:.025em;margin:17px 0 26px}
+.record-disc>img{border-color:var(--red)}
+.record-label{font-size:6px}
+.welcome-title{font-size:37px}
+.welcome-title+.lead{font-size:15px;line-height:1.65;margin:20px 0 25px}
+.photo-label{font-size:8px;line-height:1.5;letter-spacing:.04em}
+.meme-frame{background:#ffe39a;padding:12px;border-radius:7px}
+.meme-stamp{background:var(--pine);color:var(--cream);border:2px solid #16583f;font-size:8px;font-weight:600}
+.meme-title{font-size:31px;line-height:1.17}
+.meme-title em{font-size:1.07em;line-height:1.22}
+.meme-caption{font-size:12px;line-height:1.6;margin:15px 0 23px;color:#586a51}
+.event-card{padding:20px;background:#ffe29b;border:1px solid #efd184;border-radius:15px;gap:15px}
+.event-card span{font-size:10px;line-height:1.5;letter-spacing:.04em}
+.event-card strong{font-size:17px;line-height:1.5;font-weight:600}
+.event-card .address{padding-top:14px}
+.program-title{font-size:35px;line-height:1.15}
+.aside{font-size:13px;line-height:1.6;margin:12px 0 27px}
+.activities{gap:25px 16px}
+.activity-art{border-radius:12px;border:2px solid #fff7e6;box-shadow:0 3px 0 #e1cb9b66}
+.champagne{background:#ffd565;color:#1d6249}
+.champagne>span{font-family:var(--serif);font-size:14px;font-weight:800}
+.santa{background:#dc4b50}
+.santa>span{font-size:8px;bottom:5px}
+.art-tag{left:7px;top:7px;font-size:8px;line-height:1.5;padding:3px 5px;background:#165b47e8;letter-spacing:.01em}
+.activity-body{padding:12px 31px 0 0}
+.activity-body>small{font-size:9px;line-height:1.4;letter-spacing:.025em;margin-bottom:6px}
+.activity-body>strong{font-size:14px;line-height:1.4;font-weight:600}
+.activity-body>i{width:25px;height:25px;bottom:2px;border-color:#a2bb9c}
+.activity-body>i .icon{width:16px;height:16px}
+.activity[aria-pressed=true] .activity-art{outline-color:var(--pine)}
+.choice-hint{font-size:12px;line-height:1.6;margin:26px 0 22px}
+.heart-art{width:155px;height:150px;border-radius:50%;background:#ffd373;margin:6px auto 25px;transform:rotate(-7deg)}
+.heart-art>span{display:flex;font-size:initial;transform:none}
+.heart-art>span .icon{width:111px;height:111px;stroke-width:1.8;color:var(--red)}
+.heart-art>small{bottom:1px;right:-5px;font-size:9px;line-height:1.4;background:var(--pine);color:var(--cream);padding:6px 9px;border-radius:6px;transform:rotate(9deg)}
+.rsvp-screen h1{font-size:37px;line-height:1.15}
+.rsvp-screen .lead{font-size:15px;line-height:1.7;margin:23px 0 30px}
+.rsvp-buttons{gap:14px}
+.rsvp-note{font-size:11px;line-height:1.6;margin-top:20px}
+.done-mark{display:flex;justify-content:center;margin:0 auto 18px}
+.done-mark .icon{width:54px;height:54px;color:var(--red)}
+.done-screen h1{font-family:var(--serif);font-size:89px;font-weight:1000;line-height:1;letter-spacing:-.06em}
+.done-headline{font-size:20px;line-height:1.4;letter-spacing:-.025em;font-weight:550}
+.done-headline>span{display:flex;justify-content:center;align-items:center;gap:15px;margin-top:15px}
+.done-headline .icon{width:34px;height:34px;color:var(--pine)}
+.done-screen>.lead{font-size:14px;line-height:1.7;margin:22px 0 28px}
+.final-ticket{background:#ffdf86;border-color:#d5b253;border-radius:9px;padding:22px}
+.final-ticket>div>span{font-size:8px;line-height:1.5}
+.final-ticket>p{font-family:var(--serif);font-size:27px;font-weight:800;letter-spacing:-.025em}
+.ticket-date{font-size:20px}
+.ticket-address>strong{font-size:14px;line-height:1.5}
+.save-status{font-size:12px;line-height:1.7;margin:19px 0}
+.calendar-button{font-size:14px;min-height:54px}
+.done-screen>.text-button{font-size:12px}
+.toast{font-size:13px;line-height:1.5;border-radius:12px}
+@media(max-width:760px){
+ .holiday-trim{height:65px;background-size:390px 67.5px}
+ .topbar{width:calc(100% - 40px);height:66px;gap:12px;max-width:440px}
+ .brand{width:85px}.topbar .edition{font-size:9px;padding:6px 8px}
+ .music-toggle{font-size:9px;gap:7px;min-width:44px}
+ .app{padding:19px 22px 0}.chapter{font-size:10px;margin-bottom:22px}.chapter>span:last-child{font-size:9px;padding:5px 8px}
+ h1{font-size:42px}.invitation-mark{width:111px;height:111px;margin:0 auto 18px}
+ .eyebrow{font-size:9px;letter-spacing:.055em}.lead{font-size:15px;margin:19px 0 25px}
+ .name-fields label{font-size:10px}input{font-size:16px}input::placeholder{font-size:15px}
+ .primary,.secondary{font-size:15px;min-height:59px;padding:15px 16px}
+ .footnote{font-size:8px}.app-footer{font-size:8px}.app-footer>span:last-child{font-size:23px}
+ .welcome-title{font-size:34px}.welcome-title+.lead{font-size:15px;line-height:1.65}.now-playing{font-size:9px}
+ .meme-frame{max-width:235px}.meme-title{font-size:29px}.meme-caption{font-size:12px}
+ .event-card{padding:18px}.event-card strong{font-size:16px}.event-card span{font-size:10px}
+ .program-title{font-size:33px}.aside{font-size:12px}.activities{gap:24px 14px}
+ .activity-body>strong{font-size:14px}.activity-body>small{font-size:9px}.choice-hint{font-size:12px}
+ .rsvp-screen h1{font-size:34px}.rsvp-screen .lead{font-size:15px}.rsvp-note{font-size:11px}
+ .done-screen h1{font-size:82px}.done-headline{font-size:19px}.done-screen>.lead{font-size:14px}
+ .save-status{font-size:12px}.calendar-button{font-size:14px}
+}
+@media(max-width:360px){
+ .topbar{width:calc(100% - 32px);gap:10px}.brand{width:75px}.topbar .edition{font-size:9px}
+ #sound-label{display:none}.music-toggle{justify-content:center;min-width:44px}
+ .app{padding-inline:18px}.chapter{font-size:9px;gap:6px}.chapter>span:last-child{font-size:9px}
+ h1{font-size:38px}.welcome-title{font-size:31px}.program-title{font-size:30px}.meme-title{font-size:26px}.rsvp-screen h1{font-size:31px}
+ .activity-body{padding-right:25px}.activity-body>strong{font-size:13px}.activity-body>small{font-size:8px}
+ .activity-body>i{width:22px;height:22px}.art-tag{font-size:7px}.santa>span{font-size:7px}
+}
