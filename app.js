@@ -140,7 +140,7 @@
   $('#retry-save').addEventListener('click',saveResponse);$('#edit-answer').addEventListener('click',()=>go('s-rsvp'));
   $('#calendar').addEventListener('click',()=>{
     const escape=text=>String(text).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
-    const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NEXT//Corporate 2026//RU','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:next-corporate-2026@next.kz','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART:'+(config.eventStartUtc||'20261228T140000Z'),'SUMMARY:Новогодний корпоратив NEXT','DESCRIPTION:'+escape('Вечер для своих. Начало в 19:00 по времени Алматы. Место встречи уточнит организатор.'),'LOCATION:'+escape(config.address==='—'?'Место уточняется':config.address||'Место уточняется'),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+    const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NEXT//Corporate 2026//RU','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:next-corporate-2026@next.kz','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART:'+(config.eventStartUtc||'20261228T140000Z'),'SUMMARY:Новогодний корпоратив NEXT','DESCRIPTION:'+escape('Вечер для своих. Начало в 19:00 по времени Алматы.'),'LOCATION:'+escape(config.address==='—'?'Место уточняется':config.address||'Место уточняется'),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
     const blob=new Blob([content],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='NEXT-28-12-2026.ics';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
   });
   let confettiFrame;

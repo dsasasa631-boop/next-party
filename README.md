@@ -1,6 +1,6 @@
 # NEXT — новогоднее приглашение
 
-[Открыть сайт](https://dsasasa631-boop.github.io/next-party/?v=party-7).
+[Открыть сайт](https://dsasasa631-boop.github.io/next-party/?v=party-8).
 
 Сайт работает на GitHub Pages: main / (root). Компьютер организатора можно выключить.
 

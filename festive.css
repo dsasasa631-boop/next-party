@@ -164,4 +164,8 @@ body{background-image:url("assets/party-background.svg?v=party-4");background-si
 .welcome-cta .icon{width:30px;height:30px}
 .santa-photo{background:#182e47}
 .santa-photo>img{position:absolute;left:0;top:-16%;width:100%;height:116%;object-position:50% 50%;filter:saturate(1)}
+[data-address]{white-space:pre-line}
+.app-footer{gap:12px;align-items:center}
+.app-footer .venue-map{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:48px;padding:8px 4px;font:700 14px/1.4 var(--sans);color:var(--pine);text-decoration:underline;text-underline-offset:4px;flex-shrink:0}
+.app-footer .venue-map:hover{color:var(--red)}
 @media(max-width:360px){.welcome-cta{font-size:28px;min-height:104px;padding:20px}.welcome-cta .icon{width:27px;height:27px}}
